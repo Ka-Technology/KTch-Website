@@ -4,25 +4,25 @@ import { img, srcset } from '../data/site';
 <section class="pdx" aria-labelledby="pdx-title">
   <div class="mosaic">
     <div class="tile t-text" data-reveal>
-      <h2 id="pdx-title" class="t-h2">Made in Portland</h2>
+      <h2 id="pdx-title" class="t-h2">Based in Portland, built for anywhere</h2>
       <p class="t-lead">Four friends from Oregon State’s computer science program started Ka Technology in May 2024 with one idea: small businesses deserve the same technology big companies have, without the price tag or the jargon.</p>
       <a class="button" href="/about">Read our story</a>
     </div>
-    <figure class="photo tile t-a drift">
-      <img src={img('st-johns-1938')} srcset="/images/st-johns-1938-800.webp 800w, /images/st-johns-1938-1600.webp 1078w" sizes="(max-width: 860px) 100vw, 33vw" width="1078" height="850" loading="lazy" alt="Portland’s St. Johns Bridge lit up at night in 1938." />
+    <figure class="photo tile t-a drift tone-wash">
+      <img src={img('cafe-airy')} srcset={srcset('cafe-airy')} sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="1200" loading="lazy" alt="A bright, airy café with tall windows, artwork on the walls and small round tables." />
     </figure>
-    <figure class="photo tile t-b">
-      <img src={img('union-station')} srcset={srcset('union-station')} sizes="(max-width: 860px) 50vw, 25vw" width="1600" height="2400" loading="lazy" alt="The clock tower of Portland's Union Station, with its Go By Train sign." />
+    <figure class="photo tile t-b tone-duo">
+      <img src={img('red-stair')} srcset={srcset('red-stair')} sizes="(max-width: 860px) 50vw, 25vw" width="1600" height="1348" loading="lazy" alt="Looking down a spiral staircase with a red handrail." />
     </figure>
-    <figure class="photo tile t-c">
-      <img src={img('downtown-portland')} srcset={srcset('downtown-portland')} sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="735" loading="lazy" alt="Downtown Portland and the Hawthorne Bridge over the Willamette River, seen from the Marquam Bridge." />
+    <figure class="photo tile t-c tone-wash">
+      <img src={img('team-table')} srcset={srcset('team-table')} sizes="(max-width: 860px) 50vw, 50vw" width="1600" height="1067" loading="lazy" alt="A shared work table seen from above, covered in laptops, notebooks and coffee." />
     </figure>
     <div class="tile t-fig">
       <p class="fig">May 2024</p>
       <p>Our first client project shipped three months later.</p>
     </div>
-    <figure class="photo tile t-d">
-      <img src={img('vista-bridge')} srcset={srcset('vista-bridge')} sizes="(max-width: 860px) 100vw, 25vw" width="1600" height="900" loading="lazy" alt="Vista Bridge in Portland's West Hills, with downtown and Mount Hood behind it." />
+    <figure class="photo tile t-d tone-duo">
+      <img src={img('cafe-counter')} srcset={srcset('cafe-counter')} sizes="(max-width: 860px) 100vw, 25vw" width="1600" height="1200" loading="lazy" alt="A customer pays by card at a café counter, next to a tablet till and a pastry." />
     </figure>
   </div>
 </section>

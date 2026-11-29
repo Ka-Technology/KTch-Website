@@ -11,7 +11,7 @@ const small = ['svc-software', 'svc-automation'];
 // colour copies of the two photos stored in grey elsewhere (the painting effect needs real colour underneath)
 const photo = (p: { slug: string; image: string }) => ({ ai: 'svc-ai', web: 'svc-web' } as Record<string, string>)[p.slug] ?? p.image;
 ---
-<Base og="services" title="Services" description="AI applications, custom software, process automation and data analytics for small and growing businesses in Portland, Oregon and beyond.">
+<Base og="services" title="Services" description="AI applications, custom software, process automation and data analytics for small and growing businesses everywhere, from our base in Portland, Oregon.">
   <PageHead title="Consulting">
     <Fragment slot="lede">We do four things:{' '}
       {pillars.map((p, i) => <><a class="link" href={`#${p.slug}`}>{p.name}</a>{i < pillars.length - 2 ? ', ' : i === pillars.length - 2 ? ' and ' : '.'}</>)}

@@ -41,7 +41,7 @@ const jsonLd = {
       email: site.email,
       telephone: '+1-971-344-6299',
       address: { '@type': 'PostalAddress', addressLocality: 'Portland', addressRegion: 'OR', addressCountry: 'US' },
-      areaServed: 'Portland, Oregon',
+      areaServed: { '@type': 'Country', name: 'United States' },
       parentOrganization: { '@id': `${site.url}/#org` },
       sameAs: social,
     },

@@ -21,18 +21,18 @@ for (const v of values) { const base = v.texts[0].split(' ').map((w) => w.length
 ---
 <Base og="about" title="About" description="Ka Technology started in May 2024 with four friends from Oregon State University, bringing local businesses the technology big companies have.">
   <PageHead title="Our story" lede="Small enough to care. Skilled enough to ship. We bring local businesses the technology big companies have."
-    image="hawthorne-pan" imageAlt="A panorama of Portland’s Hawthorne Bridge spanning the Willamette River." imageH={441} />
+    image="pdx-hood" imageAlt="Downtown Portland seen from the West Hills, with Mount Hood on the horizon." imageH={1067} tone="wash" imagePos="50% 78%" />
 
   <section class="wrap grid12 story" aria-label="How Ka Technology started">
     <div class="side-pic">
-      <figure class="photo">
-        <img src={img('third-street-1910', 800)} width="800" height="1199" loading="lazy" alt="Third Street in downtown Portland in 1910, with streetcars and shop awnings." />
+      <figure class="photo tone-wash">
+        <img src={img('courtyard-sky')} srcset={srcset('courtyard-sky')} sizes="(max-width: 860px) 100vw, 34vw" width="800" height="1199" loading="lazy" alt="Looking straight up a round office courtyard to the sky." />
       </figure>
     </div>
     <div class="prose text" data-reveal>
       <p class="t-lead first">Ka Technology started with four friends from Oregon State University and one observation: great young engineers were struggling to find work, and local businesses were struggling to find tech help. We set out to bring the two together.</p>
       <p>Our first products came from real frustrations. One of us worked as a real-estate broker and watched the office’s principal broker spend close to an hour every week typing out continuing-education certificates by hand. We built <a class="link" href="/products/realdoc">RealDoc</a> to do it in one click. A title company later used it across its Oregon branch.</p>
-      <p>Since then we’ve built AI document platforms, schedulers, gym software and websites for businesses across the Portland area. We still believe what we wrote on day one: AI is a tool, not a replacement. Its job is to give people more time, and more meaningful choices.</p>
+      <p>Since then we’ve built AI document platforms, schedulers, gym software and websites for businesses in Portland and beyond. We still believe what we wrote on day one: AI is a tool, not a replacement. Its job is to give people more time, and more meaningful choices.</p>
       <ul class="facts" aria-label="Ka Technology in numbers">
         {facts.map(([n, l]) => <li><span class="fn">{n}</span><span class="fl">{l}</span></li>)}
       </ul>

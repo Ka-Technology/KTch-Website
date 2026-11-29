@@ -1,7 +1,7 @@
 ---
 import { img, srcset } from '../data/site';
-interface Props { title: string; lede?: string; image?: string; imageAlt?: string; imageW?: number; imageH?: number }
-const { title, lede, image, imageAlt = '', imageW = 1600, imageH = 1000 } = Astro.props;
+interface Props { title: string; lede?: string; image?: string; imageAlt?: string; imageW?: number; imageH?: number; tone?: 'duo' | 'wash'; imagePos?: string }
+const { title, lede, image, imageAlt = '', imageW = 1600, imageH = 1000, tone, imagePos } = Astro.props;
 ---
 <header class="ph wrap">
   <div class="grid12 top">
@@ -12,8 +12,8 @@ const { title, lede, image, imageAlt = '', imageW = 1600, imageH = 1000 } = Astr
     <slot />
   </div>
   {image && (
-    <figure class="photo band" data-open>
-      <img src={img(image)} srcset={srcset(image)} sizes="100vw" width={imageW} height={imageH} alt={imageAlt} fetchpriority="high" />
+    <figure class:list={['photo band', tone && `tone-${tone}`]} data-open>
+      <img src={img(image)} srcset={srcset(image)} sizes="100vw" width={imageW} height={imageH} alt={imageAlt} fetchpriority="high" style={imagePos ? `object-position: ${imagePos}` : undefined} />
     </figure>
   )}
 </header>

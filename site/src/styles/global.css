@@ -16,6 +16,7 @@
   --accent-text: var(--accent);   /* one red only: Ka red. No darker or lighter text red anywhere */
   --on-accent: #0b0b0c;
   --photo-filter: grayscale(1) contrast(1.05);
+  --wash: 0.3;                /* strength of the red veil on tone-wash photos; none in dark mode */
   --sq-a: #cfcfcb;
   --sq-b: #b9b9b4;
 
@@ -42,6 +43,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --wash: 0;
     --bg: #0b0b0c;
     --surface: #151517;
     --surface-2: #1d1d20;
@@ -54,6 +56,7 @@
   }
 }
 :root[data-theme="dark"] {
+  --wash: 0;
   --bg: #0b0b0c;
   --surface: #151517;
   --surface-2: #1d1d20;
@@ -147,6 +150,19 @@ ul, ol { margin: 0; padding: 0; }
 /* ------------------------------------------------------------------ pictures */
 .photo { background: var(--surface-2); overflow: clip; margin: 0; }
 .photo img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); }
+/* Two red treatments, set per photo with a class on the figure.
+   tone-duo: a duotone, near-black shadows and red highlights (the grey photo is multiplied onto a red
+   figure, then a dark layer lightens the shadows). The red is Ka red softened a step, so a large
+   photo doesn't shout.
+   tone-wash: in light mode, the usual grey photo under a light veil of Ka red; in dark mode the veil
+   turns muddy against the dark page, so these stay plain grey and the duotones carry the red. */
+.photo.tone-duo, .photo.tone-wash { position: relative; isolation: isolate; }
+.photo.tone-duo { background: color-mix(in srgb, var(--accent) 82%, #fff); }
+.photo.tone-duo img { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.12) brightness(1.06); }
+.photo.tone-duo::after,
+.photo.tone-wash::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.photo.tone-duo::after { background: #2a0b0b; mix-blend-mode: lighten; }
+.photo.tone-wash::after { background: var(--accent); mix-blend-mode: multiply; opacity: var(--wash); }
 
 /* field: a soft tone a step off the page colour (light grey on a light page, dark grey on a dark one).
    Used to set sections apart instead of flipping to the opposite colour; things inside step one shade further. */

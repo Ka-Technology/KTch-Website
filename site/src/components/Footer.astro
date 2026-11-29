@@ -3,10 +3,10 @@ import { site, nav, img } from '../data/site';
 interface Props { strip?: boolean }
 const { strip = true } = Astro.props;
 const tiles = [
-  { n: 'hawthorne-1912', alt: 'A 1912 postcard of the Hawthorne Bridge with its lift span raised.' },
-  { n: 'st-johns-1938', alt: 'The St. Johns Bridge lit up at night, 1938.' },
-  { n: 'union-station', alt: 'The clock tower of Portland’s Union Station.' },
-  { n: 'downtown-portland', alt: 'Downtown Portland and the Willamette River today.' },
+  { n: 'arch-slats', tone: 'wash', alt: 'A modern building wrapped in curved wooden slats against a blue sky.' },
+  { n: 'arch-diagonal', tone: 'duo', alt: 'Bold diagonal bands across a modern building’s facade, seen from below.' },
+  { n: 'arch-curves', tone: 'wash', alt: 'Smooth white curved walls catching soft light.' },
+  { n: 'arch-sweep', tone: 'duo', alt: 'The sweeping metal curve of a modern building against the sky.' },
 ];
 const year = new Date().getFullYear();
 // "Ka" in thirteen scripts, as a rail that marks where the footer begins (shapes from the KTch Letters set)
@@ -43,7 +43,7 @@ const social = site.social.filter((s) => s.href);
 </Fragment>)}
 {strip && (
   <div class="strip" data-reveal>
-    {tiles.map((t) => <figure class="photo tile"><img src={img(t.n, 800)} width="800" height="500" alt={t.alt} loading="lazy" /></figure>)}
+    {tiles.map((t) => <figure class={`photo tile tone-${t.tone}`}><img src={img(t.n, 800)} width="800" height="500" alt={t.alt} loading="lazy" /></figure>)}
   </div>
 )}
 <footer class="site-footer">
